@@ -1,3 +1,9 @@
+# Course submission copy — EEG-Diffusion
+
+Start with [the assignment guide](course/README.md), [AI disclosure](AI_DISCLOSURE.md), and the [local execution record](course/LOCAL_VALIDATION.md). This independent copy preserves the research source at commit 4ef3599412f12f2c5db08a241e90e1ef709eae44. The upstream repository is not modified. GPU training and archived-score verification are distinct tasks.
+
+---
+
 # EEG-Diffusion
 
 EEG-to-image reconstruction from one participant's physical EEG presentations. We measure whether each generated image depicts the viewed object and how closely it preserves the source photograph.
