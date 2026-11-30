@@ -1,0 +1,12 @@
+课程作业提交说明（2026-11-30）
+
+提交地址：https://github.com/wenzhaohan-cs/EEG-Course-2026
+原 Botwwt/EEG-Diffusion 仓库未修改。
+
+1. 原研究训练、生成与评估已在另一台计算机完成，不应写成待开展的实验。
+2. course/README.md 是完整作业入口；原论文、源码、数据准备和训练/推理协议均保留。
+3. course/evidence/20261129/completed_gpu_experiments.csv 从原始生成回执提取120条完成记录，对应24,000张成图；bindings JSON保留种子、环境和模型绑定。记录缺少的执行日期不猜测。
+4. 本机实际完成：24,000张评分校验、DINOv2/SigLIP2表格重建、94项测试。日志和CSV均在course/evidence/20261129/。
+5. 本机没有重新训练，不把原实验硬件写成RTX A5000。独立A5000重跑与资源测量是附加复现工作。
+6. AI_DISCLOSURE.md 记录本次AI辅助整理。所有引用、许可证和第三方条款保留。
+7. 用户已同意公开；提交后保持公开至学期结束。
