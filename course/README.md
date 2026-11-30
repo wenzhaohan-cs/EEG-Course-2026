@@ -27,10 +27,11 @@ The teacher's sample directory layout is illustrative: do not rename archived sc
 Python 3.11 or newer. Clone the independent course repository, then work from its root in PowerShell:
 
 ```powershell
+git clone https://github.com/wenzhaohan-cs/EEG-Course-2026.git
+cd EEG-Course-2026
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-.\.venv\Scripts\python.exe courseudit.py --out outputs\course-audit
-un01
+.\.venv\Scripts\python.exe course\audit.py --out outputs\course-audit\run01
 ```
 
 Linux: replace the executable with `.venv/bin/python`. Every run requires a new output directory. The wrapper verifies canonical packets, reconstructs the DINOv2/SigLIP2 tables in an isolated copy, and runs the repository tests. It preserves stdout/stderr, return codes, elapsed times, package versions and source/archive hashes. No GPU is required for this archived-score audit. It does not retrain models or regenerate the 24,000 images. Consult the actual manifest before claiming that a command passed.
@@ -68,3 +69,36 @@ Completed experiments do not automatically make every trained weight downloadabl
 
 ## Submission and access
 The user authorized public access on 2026-11-30. Submit https://github.com/wenzhaohan-cs/EEG-Course-2026 and retain access through course end. The original Botwwt repository is unchanged. Do not upload restricted raw EEG, credentials or unnecessary large weights. The intended reproduction chain is: source revision -> CPU/GPU environment as appropriate -> pinned public inputs -> registered configuration -> trained-model generation -> per-query scores -> reproduced result tables. Independent full GPU replay was not performed during this packaging run.
+
+## Reproducibility acceptance checklist (2026-11-30)
+
+The completed research, the archived-score audit, and a fresh GPU reproduction are three distinct evidence levels.
+
+| Rubric item | Available evidence | Remaining acceptance check |
+|---|---|---|
+| Public, organized implementation | Public source, implementation map, preserved licenses and source revision | Validate active GPU entry points from a clean checkout; historical archive code is not a portable entry point |
+| README and execution instructions | Installation, CPU audit, data preparation and GPU protocol references | Independently execute the complete GPU staging recipe and resolve every required asset |
+| Environment and configuration | CPU project dependencies; recorded GPU runtime, sampling and seed bindings | Provide a tested, pinned full training environment and measured A5000 memory/time profile |
+| Reproducible main results | 24,000 archived scores, 120 generation receipts, recomputed tables and 94 passing tests | Verify public access to every learned weight or validate their complete rebuild; regenerate a matched GPU subset |
+| Quality, attribution and integrity | LICENSE, CITATION, third-party notices, AI disclosure, immutable input hashes | Authors should confirm component-level contribution and research-stage AI disclosure; retain failures and limitations |
+
+### Evidence to submit
+
+- [Numerically reproduced results](evidence/20261129/results.csv)
+- [Audit execution log](evidence/20261129/experiment_log.csv)
+- [Completed GPU experiment receipt index](evidence/20261129/completed_gpu_experiments.csv)
+- [Sampling, checkpoint and split bindings](evidence/20261129/completed_gpu_bindings.json)
+- [Audit manifest and input hashes](evidence/20261129/manifest.json)
+- [Observed test output](evidence/20261129/tests.txt)
+
+A checkpoint hash identifies the intended file but does not provide that file. Successful CPU tests do not establish CUDA compatibility or an A5000 memory bound. No new training results, missing dates, or A5000 performance measurements are inferred here.
+
+### Next independent replay
+
+1. Freeze the repository revision and record the exact full GPU environment.
+2. Confirm dataset revisions, splits, preprocessing and access to all model assets.
+3. Reproduce one participant with identical query IDs, repeats, seeds and renderer settings for each compared method. Keep this subset separate from the full published table.
+4. Record peak allocated/reserved GPU memory, wall time and failures on the RTX A5000. Any reduced batch or altered numerical setting must be recorded.
+5. Save per-query outputs and regenerate the matching metrics before scaling to the complete benchmark.
+
+Original experiments remain completed; these checks address independent reproducibility rather than a new claim of research completion.
