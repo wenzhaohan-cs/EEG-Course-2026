@@ -1,8 +1,68 @@
-# Course submission copy — EEG-Diffusion
+# EEG-Diffusion — course reproducibility submission
 
-Start with [the assignment guide](course/README.md), [AI disclosure](AI_DISCLOSURE.md), and the [local execution record](course/LOCAL_VALIDATION.md). This independent copy preserves the research source at commit 4ef3599412f12f2c5db08a241e90e1ef709eae44. The upstream repository is not modified. GPU training and archived-score verification are distinct tasks.
+## 1. Project
+EEG-conditioned visual reconstruction using repeat-aware semantic conditioning, predicted layout and a frozen diffusion generator. This course repository preserves the research source from commit `4ef3599412f12f2c5db08a241e90e1ef709eae44`. The original research repository is unchanged.
+
+## 2. Research objective
+Evaluate whether M1a+D2 improves photograph reconstruction under a common renderer, while measuring object naming separately. The main comparison contains six methods, ten participants and R4/R80 repeat budgets. Native-pipeline and historical experiments have different protocols and are reported separately.
+
+## 3. Repository structure and entry points
+| Component | Entry |
+|---|---|
+| Course instructions and acceptance checklist | [course/README.md](course/README.md) |
+| Environment, configurations, checkpoints and provenance | [Reproducibility map](course/REPRODUCIBILITY_MAP.md) |
+| Portable numerical package and tests | [src](src), [tests](tests) |
+| Current training, inference and scoring implementation | [Research code](research/eeg_stack_20261112/code) |
+| Public data preparation | [Input recipes](research/eeg_stack_20261112/public_inputs/README.md) |
+| Main experiment, paper and figures | [ICME package](research/icme2027/README.md) |
+| Completed experiment receipts and CPU audit | [Course evidence](course/evidence/20261129) |
+
+## 4. Hardware
+The archived-score audit runs on CPU. Recorded research generation used NVIDIA A800-SXM4-80GB; layout-fit receipts separately record A40 hardware. NVIDIA RTX A5000 is the course replay target, **not an already measured run in this submission**. Begin with a matched participant subset and record peak allocated/reserved VRAM and wall time. Source EEG plus selected arrays occupy approximately 33.14 GB, excluding photographs, models, temporary files and outputs; this is not a RAM requirement or total storage estimate.
+
+## 5. Software
+Use Python 3.11 for the closest match to the local CPU audit. [pyproject.toml](pyproject.toml) declares the portable dependencies; [recorded environment](course/evidence/20261129/environment.txt) describes the existing audit environment, not a validated clean GPU installation. Generation receipts record PyTorch 2.3.0+cu121 and CUDA 12.1. See the [environment distinctions](course/REPRODUCIBILITY_MAP.md).
+
+## 6. Installation and quick CPU audit
+From PowerShell, in the parent folder where you want the clone:
+```powershell
+git clone https://github.com/wenzhaohan-cs/EEG-Course-2026.git
+cd EEG-Course-2026
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe course\check_submission.py
+.\.venv\Scripts\python.exe course\audit.py --out outputs\course-audit\run01
+```
+Use a new output directory for each audit. On Linux, create the venv with `python3 -m venv .venv` and use `.venv/bin/python` with forward-slash script paths. This command sequence checks archived results; it does not train or regenerate images.
+
+## 7. Dataset
+THINGS-EEG2: [pinned EEG release](https://huggingface.co/datasets/Haitao999/things-eeg/tree/944f0d50e37e125eb6b7b98d14a41571c9ed0ef7), [official photographs](https://osf.io/y63gw/), and [pinned visual targets](https://huggingface.co/datasets/fakekungfu/Brain-HIVE_Visual_Embeddings/tree/4efe61ddfde96eea962c391ec01736d42d9b60ef). Follow provider terms; raw participant EEG is not distributed here.
+
+## 8. Preprocessing
+Follow the [public-input preparation and verification commands](research/eeg_stack_20261112/public_inputs/README.md) in their own CPU environment. They download pinned assets, index photographs, prepare and verify 17-channel EEG, build visual references and hand off inputs to the benchmark workspace. Preserve train/test photo identities and physical repeat order. Expected training/test arrays are 16,540 x 4 x 17 x 250 and 200 x 80 x 17 x 250.
+
+## 9. Training and inference
+Use the [prepared-workspace GPU protocol](research/eeg_stack_20261112/PAPER_BENCHMARK_PROTOCOL.md), including generator assets, training targets, alignment and layout registration. The shared stages are backbone, rep, swap and d2 in `paper_training.py`; single-query inference is `paper_shared_infer.py`. These are real entry points, but depend on the full staged GPU environment. See [commands and prerequisites](course/REPRODUCIBILITY_MAP.md). Installing the CPU package alone is insufficient.
+
+## 10. Evaluation and outputs
+The audit verifies canonical score packets, rebuilds DINOv2/SigLIP2 tables in a private copy, and runs tests. Outputs are `manifest.json`, `environment.txt`, step logs, `tests.xml` and reconstructed tables inside `table_work/` under the chosen output directory. Generation produces PNG images; score packets and aggregates are separate evidence. [Table-to-evidence map](course/REPRODUCIBILITY_MAP.md).
+
+## 11. Reported results
+The archived common-renderer comparison contains 24,000 outputs. DINOv2 photograph Top-1: M1a+D2 8.20% versus Brain-HiVE 4.45% at R4, and 16.25% versus 7.55% at R80. SigLIP2 naming intervals include zero; photograph improvement does not establish a reliable naming improvement. See [result tables](course/evidence/20261129/RESULTS.md), [machine-readable scores](course/evidence/20261129/results.csv) and [actual local validation](course/LOCAL_VALIDATION.md). The existing local audit passed 94 tests; that is not a fresh GPU replay.
+
+## 12. Pretrained models and checkpoints
+SDXL-Turbo and Fusion Prior are pretrained components. Study-specific EEG and layout checkpoints are additional requirements. [Checkpoint index](course/REPRODUCIBILITY_MAP.md) links public assets, training entries and recorded hashes. A hash does not supply a missing weight file. Public availability or complete reconstruction of every learned weight still needs independent verification.
+
+## 13. Citations, contribution and licensing
+See [CITATION.cff](CITATION.cff), [LICENSE](LICENSE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [component provenance](course/REPRODUCIBILITY_MAP.md). The team identifies the upstream EEG-Diffusion project as jointly maintained; this course packaging does not infer individual authorship. External models, datasets, figures and author-released native results retain their own attribution and terms.
+
+## 14. AI disclosure and submission status
+See [AI_DISCLOSURE.md](AI_DISCLOSURE.md). AI assisted course documentation, the supplementary audit/check scripts and organization; researchers must confirm research-stage AI use and individual contributions. Completed remote experiments, local archived-score checks and independent GPU replay are distinct. Submit [this public repository](https://github.com/wenzhaohan-cs/EEG-Course-2026) and retain public access through course end. Outstanding acceptance checks are listed in [the course guide](course/README.md).
 
 ---
+
+## Preserved research overview
+The following tables and interpretation are retained from the research source; historical evidence is not merged into the current main comparison.
 
 # EEG-Diffusion
 
