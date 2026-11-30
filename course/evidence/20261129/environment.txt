@@ -1,0 +1,34 @@
+ERROR: Exception:
+Traceback (most recent call last):
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\cli\base_command.py", line 180, in exc_logging_wrapper
+    status = run_func(*args)
+             ^^^^^^^^^^^^^^^
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\commands\freeze.py", line 98, in run
+    for line in freeze(
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\operations\freeze.py", line 43, in freeze
+    req = FrozenRequirement.from_dist(dist)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\operations\freeze.py", line 238, in from_dist
+    req, comments = _get_editable_info(dist)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\operations\freeze.py", line 165, in _get_editable_info
+    vcs_backend = vcs.get_backend_for_dir(location)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\vcs\versioncontrol.py", line 238, in get_backend_for_dir
+    repo_path = vcs_backend.get_repository_root(location)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\vcs\git.py", line 501, in get_repository_root
+    r = cls.run_command(
+        ^^^^^^^^^^^^^^^^
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\vcs\versioncontrol.py", line 650, in run_command
+    return call_subprocess(
+           ^^^^^^^^^^^^^^^^
+  File "D:\EEG-diffusion\代码\env\Lib\site-packages\pip\_internal\utils\subprocess.py", line 141, in call_subprocess
+    proc = subprocess.Popen(
+           ^^^^^^^^^^^^^^^^^
+  File "C:\Users\白小佟\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\白小佟\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+NotADirectoryError: [WinError 267] 目录名称无效。

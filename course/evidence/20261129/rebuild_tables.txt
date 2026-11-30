@@ -1,0 +1,4 @@
+official-r4 siglip2_name1854 {'brain-hive': 0.005, 'atm': 0.003625, 'nice': 0.003625, 'eegnet': 0.0045, 'ridge': 0.0015, 'm1a-d2': 0.00925} {'mean_delta': 0.00425, 'crossed_ci95': [-0.0042499999999999994, 0.013000000000000001]}
+official-r4 0.082 brain-hive 0.0445 [0.0105, 0.06699999999999999]
+official-r80 siglip2_name1854 {'brain-hive': 0.01325, 'atm': 0.005625, 'nice': 0.004625, 'eegnet': 0.004625, 'ridge': 0.0035, 'm1a-d2': 0.02075} {'mean_delta': 0.0075, 'crossed_ci95': [-0.00625, 0.0225]}
+official-r80 0.1625 brain-hive 0.0755 [0.05249999999999999, 0.123]

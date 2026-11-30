@@ -1,0 +1,4 @@
+run_id,date,operation,scope,exit_code,elapsed_seconds,gpu_training
+20261129-run01,2026-11-29,verify_canonical,archived-score CPU audit,0,11.028482499998063,not performed
+20261129-run01,2026-11-29,rebuild_tables,archived-score CPU audit,0,4.694799099990632,not performed
+20261129-run01,2026-11-29,tests,archived-score CPU audit,0,19.867353600013303,not performed

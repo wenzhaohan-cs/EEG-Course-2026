@@ -1,0 +1,64 @@
+{
+  "started_utc": "2026-11-29T08:47:21.638607+00:00",
+  "scope": "CPU archived-score verification; no GPU training or generation",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "source_sha256": {
+    "research\\icme2027\\paper\\evidence\\common-renderer-audit.json": "d53d4ff652372a140a1346ba0db8056d3f91d116d1e2e89082ba7bf011eef59c",
+    "research\\icme2027\\experiments\\full-metric-benchmark\\verify_canonical.py": "3d8c9e0af439c9fafe4b100395e71b26acc2193a071b3702086d0b0713f039a8",
+    "research\\icme2027\\experiments\\full-metric-benchmark\\collect_results.py": "2ff5076ff38c1ef467d2d06210f1c2cddb09aa3476c70870c1f216bfddc6514d",
+    "research\\icme2027\\experiments\\full-metric-benchmark\\common-canonical-scores.tar": "1e4a4a09f0ac7508b7b3da0dcd9a424100283c3502d063f184a811151ccc1967",
+    "research\\icme2027\\experiments\\full-metric-benchmark\\common-dino.tar": "bc564d991fd327445bf8acad67717ac0b354bee6f76c20e6f280c85f3042f9f5",
+    "research\\icme2027\\experiments\\full-metric-benchmark\\common-siglip2.tar": "238cc80825401d61cb71710b0dd53a6ff4359a186c81c26934d252023f44ade7",
+    "research\\icme2027\\experiments\\full-metric-benchmark\\code\\paper_independent_naming.py": "327f5277fbcfa71e6c88c66f2bd7dd4d1be93939a4be4c457028290ecd22db16",
+    "research\\eeg_stack_20261112\\code\\paper_aggregate.py": "c6215183b98a867b46665a5ef365dd9efb191a03c80619310e9423d101a1e5f0",
+    "research\\eeg_stack_20261112\\code\\build_paper_uniform_results.py": "34f7075ec28674b7f8b37f99543202d71634d8262667265ace961c3f1919c1f0"
+  },
+  "runs": [
+    {
+      "name": "verify_canonical",
+      "command": [
+        "PYTHON_EXECUTABLE",
+        "REPOSITORY\\research\\icme2027\\experiments\\full-metric-benchmark\\verify_canonical.py",
+        "--stack-code",
+        "REPOSITORY\\research\\eeg_stack_20261112\\code",
+        "--canonical",
+        "REPOSITORY\\research\\icme2027\\paper\\evidence\\common-renderer-audit.json"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.028482499998063
+    },
+    {
+      "name": "rebuild_tables",
+      "command": [
+        "PYTHON_EXECUTABLE",
+        "REPOSITORY\\outputs\\course-audit\\20261129-run01\\table_work\\collect_results.py",
+        "--aggregate-source",
+        "REPOSITORY\\research\\eeg_stack_20261112\\code\\paper_aggregate.py",
+        "--canonical",
+        "REPOSITORY\\research\\icme2027\\paper\\evidence\\common-renderer-audit.json",
+        "--siglip-archive",
+        "REPOSITORY\\outputs\\course-audit\\20261129-run01\\table_work\\common-siglip2.tar"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.694799099990632
+    },
+    {
+      "name": "tests",
+      "command": [
+        "PYTHON_EXECUTABLE",
+        "-m",
+        "pytest",
+        "-q",
+        "--junitxml",
+        "REPOSITORY\\outputs\\course-audit\\20261129-run01\\tests.xml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 19.867353600013303
+    }
+  ],
+  "all_passed": true,
+  "completed_utc": "2026-11-29T08:48:00.989599+00:00",
+  "path_redaction": "Machine-specific paths replaced; original local run remains in outputs/course-audit/20261129-run01.",
+  "source_commit": "4ef3599412f12f2c5db08a241e90e1ef709eae44",
+  "audit_wrapper_sha256": "97f52a920b26e8abbdd520a4070e3abafcff2da8cce4daf0ce7283acbf5dd253"
+}
